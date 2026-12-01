@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "myscanist.com" }],
+      "destination": "/scanist/index.html"
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.myscanist.com" }],
+      "destination": "/scanist/index.html"
+    },
+    {
+      "source": "/:path((?!scanist/).*)",
+      "has": [{ "type": "host", "value": "myscanist.com" }],
+      "destination": "/scanist/:path*"
+    },
+    {
+      "source": "/:path((?!scanist/).*)",
+      "has": [{ "type": "host", "value": "www.myscanist.com" }],
+      "destination": "/scanist/:path*"
+    }
+  ]
+}
